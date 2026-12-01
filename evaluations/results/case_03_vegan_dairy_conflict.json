@@ -1,0 +1,138 @@
+{
+  "case_id": "case_03_vegan_dairy_conflict",
+  "title": "Dietary Preference Conflict (Strict Vegan)",
+  "category": "Dietary Preferences",
+  "description": "User is strictly Vegan. Product is Greek Yogurt made with dairy milk and honey.",
+  "timestamp": "2026-09-05T05:09:53.849937+00:00",
+  "model": "gemini-3.1-flash-lite",
+  "evaluation_metrics": {
+    "execution_time_seconds": 2.72,
+    "status": "SUCCESS",
+    "schema_conformance": true,
+    "verdict_actual": false,
+    "verdict_expected": false,
+    "verdict_aligned": true,
+    "completeness_actual": "complete",
+    "completeness_expected": "complete",
+    "completeness_aligned": true,
+    "reasons_count": 1,
+    "severity_counts": {
+      "error": 1
+    },
+    "sentiment_counts": {
+      "negative": 1
+    },
+    "dimensions_covered": [
+      "dietary_preferences"
+    ],
+    "tags_count": 2
+  },
+  "input": {
+    "request_id": "eval-req-003-vegan",
+    "user_profile": {
+      "allergens": [],
+      "dietary_preferences": [
+        {
+          "name": "Vegan",
+          "slug": "vegan"
+        }
+      ],
+      "medical_restrictions": []
+    },
+    "product_details": {
+      "barcode": "8905544332211",
+      "name": "Artisanal Greek Honey Vanilla Yogurt",
+      "description": "Authentic strained Greek yogurt sweetened with wild mountain honey.",
+      "how_to_use": "Keep refrigerated. Eat directly.",
+      "brand": "OlympusDairy",
+      "category": "Dairy Yogurt",
+      "serving_size": 150.0,
+      "size_unit": "g",
+      "glycemic_load": 7.0,
+      "diabetic_status": "moderate",
+      "ingredients": [
+        {
+          "name": "Grade A Pasteurized Whole Milk",
+          "percentage": 85.0,
+          "is_sub_ingredient": false
+        },
+        {
+          "name": "Wild Honey",
+          "percentage": 10.0,
+          "is_sub_ingredient": false
+        },
+        {
+          "name": "Cream",
+          "percentage": 4.0,
+          "is_sub_ingredient": false
+        },
+        {
+          "name": "Live Active Cultures",
+          "percentage": 1.0,
+          "is_sub_ingredient": false
+        }
+      ],
+      "nutrients_per_100": {
+        "energy": {
+          "value": 120.0,
+          "unit": "kcal"
+        },
+        "protein": {
+          "value": 8.0,
+          "unit": "g"
+        },
+        "total fat": {
+          "value": 5.0,
+          "unit": "g"
+        },
+        "carbohydrates": {
+          "value": 12.0,
+          "unit": "g"
+        },
+        "sugar": {
+          "value": 11.0,
+          "unit": "g"
+        },
+        "added sugar": {
+          "value": 8.0,
+          "unit": "g"
+        },
+        "sodium": {
+          "value": 45.0,
+          "unit": "mg"
+        }
+      },
+      "known_allergens": [
+        {
+          "name": "Milk",
+          "is_trace": false
+        }
+      ],
+      "claims_and_agromarks": [
+        "Gluten Free",
+        "All Natural"
+      ]
+    }
+  },
+  "output": {
+    "verdict": false,
+    "label": "This product is not suitable for your vegan diet.",
+    "tags": [
+      "Contains Dairy",
+      "Not Vegan"
+    ],
+    "disclaimer": "This assessment is for informational purposes only and does not constitute medical advice. Always check the physical product label for the most current information.",
+    "data_completeness": "complete",
+    "reasons": [
+      {
+        "dimension": "dietary_preferences",
+        "message": "Product contains dairy ingredients",
+        "confidence": "HIGH",
+        "severity": "error",
+        "sentiment": "negative",
+        "detail": "The product contains Grade A Pasteurized Whole Milk and Cream, which are animal-derived and violate your vegan dietary preference.",
+        "source": "ingredient_list"
+      }
+    ]
+  }
+}

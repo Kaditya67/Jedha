@@ -1,0 +1,5 @@
+[tool.ruff.lint]
+ignore = [
+    "B008",   # FastAPI Depends in function arguments
+    "BLE001", # Intentional broad exception catches in infrastructure code
+]

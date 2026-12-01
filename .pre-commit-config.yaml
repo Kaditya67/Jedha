@@ -1,0 +1,51 @@
+exclude: .idea | .vscode | .git| .venv | logs
+default_stages: [pre-commit, pre-push]
+repos:
+-   repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+    -   id: check-yaml
+    -   id: end-of-file-fixer
+    -   id: trailing-whitespace
+    -   id: check-json
+    -   id: debug-statements
+    -   id: check-toml
+    -   id: check-xml
+    -   id: check-case-conflict
+    -   id: check-added-large-files
+    -   id: detect-private-key
+    -   id: check-merge-conflict
+    -   id: check-symlinks
+    -   id: sort-simple-yaml
+    -   id: pretty-format-json
+        args: ["--autofix", "--indent=2", "--no-sort-keys"]
+-   repo: https://github.com/charliermarsh/ruff-pre-commit
+    rev: v0.13.0
+    hooks:
+    -   id: ruff-format
+    -   id: ruff
+        args: ["--fix"]
+-   repo: https://github.com/psf/black
+    rev: 25.1.0
+    hooks:
+    -   id: black
+-   repo: https://github.com/asottile/pyupgrade
+    rev: v3.20.0
+    hooks:
+    -   id: pyupgrade
+-   repo: https://github.com/PyCQA/autoflake
+    rev: v2.3.1
+    hooks:
+    -   id: autoflake
+-   repo: https://github.com/PyCQA/bandit
+    rev: 1.8.6
+    hooks:
+    -   id: bandit
+        args: ["--skip", "B101"]
+-   repo: local
+    hooks:
+      - id: pylint-score
+        name: pylint-score
+        entry: dev/scripts/pre_commit_pylint.sh
+        language: script
+        types: [python]

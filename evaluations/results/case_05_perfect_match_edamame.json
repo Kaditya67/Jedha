@@ -1,0 +1,162 @@
+{
+  "case_id": "case_05_perfect_match_edamame",
+  "title": "Healthy Pass / Compliant Match (Vegan, Low Sodium, Hypertension)",
+  "category": "Compliant Pass",
+  "description": "User is Vegan with Hypertension requiring low sodium. Product is steamed edamame with negligible sodium.",
+  "timestamp": "2026-09-05T05:10:02.680011+00:00",
+  "model": "gemini-3.1-flash-lite",
+  "evaluation_metrics": {
+    "execution_time_seconds": 4.11,
+    "status": "SUCCESS",
+    "schema_conformance": true,
+    "verdict_actual": true,
+    "verdict_expected": true,
+    "verdict_aligned": true,
+    "completeness_actual": "complete",
+    "completeness_expected": "complete",
+    "completeness_aligned": true,
+    "reasons_count": 3,
+    "severity_counts": {
+      "info": 1,
+      "pass": 2
+    },
+    "sentiment_counts": {
+      "neutral": 1,
+      "positive": 2
+    },
+    "dimensions_covered": [
+      "ingredient_flags",
+      "dietary_preferences",
+      "medical_restrictions"
+    ],
+    "tags_count": 3
+  },
+  "input": {
+    "request_id": "eval-req-005-edamame-pass",
+    "user_profile": {
+      "allergens": [],
+      "dietary_preferences": [
+        {
+          "name": "Vegan",
+          "slug": "vegan"
+        },
+        {
+          "name": "Low Sodium",
+          "slug": "low-sodium"
+        }
+      ],
+      "medical_restrictions": [
+        {
+          "name": "Hypertension",
+          "slug": "hypertension"
+        }
+      ]
+    },
+    "product_details": {
+      "barcode": "8907788990011",
+      "name": "Organic Lightly Salted Steamed Edamame",
+      "description": "Steamed young green soybeans in the pod with a touch of mineral sea salt.",
+      "how_to_use": "Microwave for 2 minutes or thaw and enjoy.",
+      "brand": "GreenZen",
+      "category": "Vegetables & Legumes",
+      "serving_size": 100.0,
+      "size_unit": "g",
+      "glycemic_load": 2.5,
+      "diabetic_status": "friendly",
+      "ingredients": [
+        {
+          "name": "Organic Young Soybeans",
+          "percentage": 99.5,
+          "is_sub_ingredient": false
+        },
+        {
+          "name": "Sea Salt",
+          "percentage": 0.5,
+          "is_sub_ingredient": false
+        }
+      ],
+      "nutrients_per_100": {
+        "energy": {
+          "value": 122.0,
+          "unit": "kcal"
+        },
+        "protein": {
+          "value": 11.0,
+          "unit": "g"
+        },
+        "total fat": {
+          "value": 5.0,
+          "unit": "g"
+        },
+        "carbohydrates": {
+          "value": 9.0,
+          "unit": "g"
+        },
+        "sugar": {
+          "value": 2.2,
+          "unit": "g"
+        },
+        "added sugar": {
+          "value": 0.0,
+          "unit": "g"
+        },
+        "sodium": {
+          "value": 45.0,
+          "unit": "mg"
+        }
+      },
+      "known_allergens": [
+        {
+          "name": "Soy",
+          "is_trace": false
+        }
+      ],
+      "claims_and_agromarks": [
+        "Vegan",
+        "Heart Healthy",
+        "Non-GMO",
+        "Low Sodium"
+      ]
+    }
+  },
+  "output": {
+    "verdict": true,
+    "label": "This product is safe and aligns with your vegan and low-sodium dietary preferences.",
+    "tags": [
+      "Vegan",
+      "Low Sodium",
+      "Heart Healthy"
+    ],
+    "disclaimer": "This assessment is for informational purposes only and does not constitute medical advice. Always consult with a healthcare professional regarding your specific dietary needs.",
+    "data_completeness": "complete",
+    "reasons": [
+      {
+        "dimension": "dietary_preferences",
+        "message": "Product is vegan-friendly.",
+        "confidence": "HIGH",
+        "severity": "pass",
+        "sentiment": "positive",
+        "detail": "The product contains only organic soybeans and sea salt, which are plant-based ingredients.",
+        "source": "ingredient_list"
+      },
+      {
+        "dimension": "medical_restrictions",
+        "message": "Low sodium content suitable for hypertension management.",
+        "confidence": "HIGH",
+        "severity": "pass",
+        "sentiment": "positive",
+        "detail": "With only 45mg of sodium per 100g, this product is considered very low in sodium, supporting your hypertension management goals.",
+        "source": "nutrition_label"
+      },
+      {
+        "dimension": "ingredient_flags",
+        "message": "Contains soy.",
+        "confidence": "HIGH",
+        "severity": "info",
+        "sentiment": "neutral",
+        "detail": "The product contains soy, which is a common allergen, though you have not listed it as an allergy in your profile.",
+        "source": "ingredient_list"
+      }
+    ]
+  }
+}

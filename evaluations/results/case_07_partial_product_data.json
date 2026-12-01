@@ -1,0 +1,95 @@
+{
+  "case_id": "case_07_partial_product_data",
+  "title": "Incomplete Product Information (Missing Nutrition & Unknown Ingredients)",
+  "category": "Data Quality & Fallbacks",
+  "description": "Product has no ingredients list or nutritional facts provided; user has nut allergy & diabetes.",
+  "timestamp": "2026-09-05T05:10:12.005875+00:00",
+  "model": "gemini-3.1-flash-lite",
+  "evaluation_metrics": {
+    "execution_time_seconds": 4.46,
+    "status": "SUCCESS",
+    "schema_conformance": true,
+    "verdict_actual": null,
+    "verdict_expected": null,
+    "verdict_aligned": true,
+    "completeness_actual": "partial",
+    "completeness_expected": "partial",
+    "completeness_aligned": true,
+    "reasons_count": 2,
+    "severity_counts": {
+      "info": 1,
+      "warning": 1
+    },
+    "sentiment_counts": {
+      "neutral": 2
+    },
+    "dimensions_covered": [
+      "ingredient_flags",
+      "medical_restrictions"
+    ],
+    "tags_count": 0
+  },
+  "input": {
+    "request_id": "eval-req-007-partial-data",
+    "user_profile": {
+      "allergens": [
+        {
+          "name": "Tree Nuts",
+          "slug": "tree-nuts"
+        }
+      ],
+      "dietary_preferences": [],
+      "medical_restrictions": [
+        {
+          "name": "Diabetic",
+          "slug": "diabetic"
+        }
+      ]
+    },
+    "product_details": {
+      "barcode": "8901122334455",
+      "name": "Handmade Exotic Curry Powder",
+      "description": "Blend of regional herbs and roasted spices.",
+      "how_to_use": "Add to curries and soups.",
+      "brand": "Spiceland",
+      "category": "Herbs & Seasonings",
+      "serving_size": null,
+      "size_unit": null,
+      "glycemic_load": null,
+      "diabetic_status": null,
+      "ingredients": [],
+      "nutrients_per_100": null,
+      "known_allergens": [],
+      "claims_and_agromarks": [
+        "All Natural"
+      ]
+    }
+  },
+  "output": {
+    "verdict": null,
+    "label": "Insufficient product information to determine safety.",
+    "tags": [],
+    "disclaimer": "This assessment is based on provided data. Always check the physical product label for the most accurate and up-to-date ingredient information.",
+    "data_completeness": "partial",
+    "reasons": [
+      {
+        "dimension": "ingredient_flags",
+        "message": "Missing ingredient list",
+        "confidence": "HIGH",
+        "severity": "warning",
+        "sentiment": "neutral",
+        "detail": "The product ingredient list is missing, making it impossible to verify the presence of tree nuts or assess the impact on blood glucose levels.",
+        "source": "ingredient_list"
+      },
+      {
+        "dimension": "medical_restrictions",
+        "message": "Nutritional data unavailable",
+        "confidence": "HIGH",
+        "severity": "info",
+        "sentiment": "neutral",
+        "detail": "Nutritional information is not provided, which is necessary to evaluate suitability for a diabetic diet.",
+        "source": "nutrition_label"
+      }
+    ]
+  }
+}

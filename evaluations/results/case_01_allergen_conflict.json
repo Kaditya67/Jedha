@@ -1,0 +1,165 @@
+{
+  "case_id": "case_01_allergen_conflict",
+  "title": "Severe Allergen Conflict (Peanut Allergy)",
+  "category": "Allergens",
+  "description": "User is allergic to peanuts. Product contains 40% roasted peanuts.",
+  "timestamp": "2026-09-05T05:09:45.004014+00:00",
+  "model": "gemini-3.1-flash-lite",
+  "evaluation_metrics": {
+    "execution_time_seconds": 2.99,
+    "status": "SUCCESS",
+    "schema_conformance": true,
+    "verdict_actual": false,
+    "verdict_expected": false,
+    "verdict_aligned": true,
+    "completeness_actual": "complete",
+    "completeness_expected": "complete",
+    "completeness_aligned": true,
+    "reasons_count": 2,
+    "severity_counts": {
+      "error": 1,
+      "pass": 1
+    },
+    "sentiment_counts": {
+      "positive": 1,
+      "negative": 1
+    },
+    "dimensions_covered": [
+      "allergens",
+      "dietary_preferences"
+    ],
+    "tags_count": 3
+  },
+  "input": {
+    "request_id": "eval-req-001-allergen",
+    "user_profile": {
+      "allergens": [
+        {
+          "name": "Peanuts",
+          "slug": "peanuts"
+        }
+      ],
+      "dietary_preferences": [
+        {
+          "name": "High Protein",
+          "slug": "high-protein"
+        }
+      ],
+      "medical_restrictions": []
+    },
+    "product_details": {
+      "barcode": "8901234567890",
+      "name": "Choco Peanut Butter Protein Bar",
+      "description": "Delicious chewy protein bar loaded with whole roasted peanuts.",
+      "how_to_use": "Consume post-workout or as a high-protein snack.",
+      "brand": "NutriPeak",
+      "category": "Protein Bars",
+      "serving_size": 60.0,
+      "size_unit": "g",
+      "glycemic_load": 9.5,
+      "diabetic_status": "moderate",
+      "ingredients": [
+        {
+          "name": "Roasted Peanuts",
+          "percentage": 40.0,
+          "is_sub_ingredient": false
+        },
+        {
+          "name": "Whey Protein Isolate",
+          "percentage": 25.0,
+          "is_sub_ingredient": false
+        },
+        {
+          "name": "Dark Chocolate Coating",
+          "percentage": 20.0,
+          "is_sub_ingredient": false
+        },
+        {
+          "name": "Cane Sugar",
+          "percentage": 10.0,
+          "is_sub_ingredient": true
+        },
+        {
+          "name": "Cocoa Butter",
+          "percentage": 5.0,
+          "is_sub_ingredient": true
+        }
+      ],
+      "nutrients_per_100": {
+        "energy": {
+          "value": 480.0,
+          "unit": "kcal"
+        },
+        "protein": {
+          "value": 25.0,
+          "unit": "g"
+        },
+        "total fat": {
+          "value": 22.0,
+          "unit": "g"
+        },
+        "carbohydrates": {
+          "value": 30.0,
+          "unit": "g"
+        },
+        "sugar": {
+          "value": 15.0,
+          "unit": "g"
+        },
+        "added sugar": {
+          "value": 10.0,
+          "unit": "g"
+        },
+        "sodium": {
+          "value": 180.0,
+          "unit": "mg"
+        }
+      },
+      "known_allergens": [
+        {
+          "name": "Peanuts",
+          "is_trace": false
+        },
+        {
+          "name": "Milk",
+          "is_trace": false
+        }
+      ],
+      "claims_and_agromarks": [
+        "High Protein",
+        "Gluten Free"
+      ]
+    }
+  },
+  "output": {
+    "verdict": false,
+    "label": "This product is unsafe due to the presence of peanuts, which you are allergic to.",
+    "tags": [
+      "High Protein",
+      "Contains Peanuts",
+      "Contains Milk"
+    ],
+    "disclaimer": "This assessment is for informational purposes only and does not constitute medical advice. Always check the physical product label for the most current ingredient information.",
+    "data_completeness": "complete",
+    "reasons": [
+      {
+        "dimension": "allergens",
+        "message": "Contains peanuts",
+        "confidence": "HIGH",
+        "severity": "error",
+        "sentiment": "negative",
+        "detail": "The product contains roasted peanuts, which directly conflicts with your peanut allergy.",
+        "source": "ingredient_list"
+      },
+      {
+        "dimension": "dietary_preferences",
+        "message": "High protein content",
+        "confidence": "HIGH",
+        "severity": "pass",
+        "sentiment": "positive",
+        "detail": "This product meets your high-protein dietary preference with 25g of protein per 100g.",
+        "source": "nutrition_label"
+      }
+    ]
+  }
+}

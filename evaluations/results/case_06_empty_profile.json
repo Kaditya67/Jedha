@@ -1,0 +1,145 @@
+{
+  "case_id": "case_06_empty_profile",
+  "title": "No Profile / General Assessment",
+  "category": "Edge Cases",
+  "description": "User has not configured any allergens, dietary preferences, or medical restrictions.",
+  "timestamp": "2026-09-05T05:10:06.526858+00:00",
+  "model": "gemini-3.1-flash-lite",
+  "evaluation_metrics": {
+    "execution_time_seconds": 2.83,
+    "status": "SUCCESS",
+    "schema_conformance": true,
+    "verdict_actual": null,
+    "verdict_expected": null,
+    "verdict_aligned": true,
+    "completeness_actual": "no_profile",
+    "completeness_expected": "no_profile",
+    "completeness_aligned": true,
+    "reasons_count": 2,
+    "severity_counts": {
+      "info": 1,
+      "pass": 1
+    },
+    "sentiment_counts": {
+      "neutral": 1,
+      "positive": 1
+    },
+    "dimensions_covered": [
+      "ingredient_flags",
+      "nutrient_goals"
+    ],
+    "tags_count": 2
+  },
+  "input": {
+    "request_id": "eval-req-006-no-profile",
+    "user_profile": {
+      "allergens": [],
+      "dietary_preferences": [],
+      "medical_restrictions": []
+    },
+    "product_details": {
+      "barcode": "8906655443322",
+      "name": "Artisan Sourdough Boule",
+      "description": "Slow-fermented traditional sourdough loaf.",
+      "how_to_use": "Slice and toast.",
+      "brand": "GoldenCrust",
+      "category": "Bakery",
+      "serving_size": 50.0,
+      "size_unit": "g",
+      "glycemic_load": 12.0,
+      "diabetic_status": "moderate",
+      "ingredients": [
+        {
+          "name": "Wheat Flour",
+          "percentage": 65.0,
+          "is_sub_ingredient": false
+        },
+        {
+          "name": "Water",
+          "percentage": 32.0,
+          "is_sub_ingredient": false
+        },
+        {
+          "name": "Salt",
+          "percentage": 2.0,
+          "is_sub_ingredient": false
+        },
+        {
+          "name": "Wild Yeast Culture",
+          "percentage": 1.0,
+          "is_sub_ingredient": false
+        }
+      ],
+      "nutrients_per_100": {
+        "energy": {
+          "value": 240.0,
+          "unit": "kcal"
+        },
+        "protein": {
+          "value": 8.5,
+          "unit": "g"
+        },
+        "total fat": {
+          "value": 1.2,
+          "unit": "g"
+        },
+        "carbohydrates": {
+          "value": 48.0,
+          "unit": "g"
+        },
+        "sugar": {
+          "value": 1.5,
+          "unit": "g"
+        },
+        "added sugar": {
+          "value": 0.0,
+          "unit": "g"
+        },
+        "sodium": {
+          "value": 380.0,
+          "unit": "mg"
+        }
+      },
+      "known_allergens": [
+        {
+          "name": "Wheat",
+          "is_trace": false
+        }
+      ],
+      "claims_and_agromarks": [
+        "No Preservatives",
+        "Slow Fermented"
+      ]
+    }
+  },
+  "output": {
+    "verdict": null,
+    "label": "No specific dietary restrictions found in your profile.",
+    "tags": [
+      "No Preservatives",
+      "Slow Fermented"
+    ],
+    "disclaimer": "This assessment is based on the provided product information and your user profile. Please consult with a healthcare professional for personalized medical advice.",
+    "data_completeness": "no_profile",
+    "reasons": [
+      {
+        "dimension": "ingredient_flags",
+        "message": "Product contains wheat.",
+        "confidence": "HIGH",
+        "severity": "info",
+        "sentiment": "neutral",
+        "detail": "This product contains wheat, which is a common allergen. Since no profile data was provided, we are noting this for your awareness.",
+        "source": "ingredient_list"
+      },
+      {
+        "dimension": "nutrient_goals",
+        "message": "Standard sourdough bread profile.",
+        "confidence": "HIGH",
+        "severity": "pass",
+        "sentiment": "positive",
+        "detail": "The product has no added sugars and contains simple, traditional ingredients.",
+        "source": "nutrition_label"
+      }
+    ]
+  }
+}

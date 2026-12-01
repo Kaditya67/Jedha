@@ -1,0 +1,88 @@
+services:
+    postgres:
+        image: postgres:18
+        environment:
+            POSTGRES_DB: app
+            POSTGRES_USER: postgres
+            POSTGRES_PASSWORD: postgres
+            POSTGRES_HOST_AUTH_METHOD: trust
+        healthcheck:
+            test: ["CMD-SHELL", "pg_isready -U postgres -d app"]
+            interval: 10s
+            timeout: 5s
+            retries: 5
+
+    rabbitmq:
+        image: rabbitmq:4.1-management
+        healthcheck:
+            test: ["CMD", "rabbitmqctl", "status"]
+            interval: 10s
+            timeout: 5s
+            retries: 5
+
+    api:
+        build: .
+        env_file: .env
+        environment:
+            APP_ENV: prod
+        command: bash -c "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000"
+        volumes:
+            - .:/app
+        working_dir: /app
+        ports:
+            - "8000:8000"
+        depends_on:
+            postgres:
+                condition: service_healthy
+            rabbitmq:
+                condition: service_healthy
+        healthcheck:
+            test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health/').read()\""]
+            interval: 15s
+            timeout: 5s
+            retries: 5
+
+    celery_worker:
+        build: .
+        env_file: .env
+        environment:
+            APP_ENV: prod
+        command: bash -c "celery -A app.celery_worker_app worker -l info"
+        volumes:
+            - .:/app
+        working_dir: /app
+        depends_on:
+            postgres:
+                condition: service_healthy
+            rabbitmq:
+                condition: service_healthy
+
+    celery_beat:
+        build: .
+        env_file: .env
+        environment:
+            APP_ENV: prod
+        command: bash -c "celery -A app.celery_beat_app beat -l info"
+        volumes:
+            - .:/app
+        working_dir: /app
+        depends_on:
+            postgres:
+                condition: service_healthy
+            rabbitmq:
+                condition: service_healthy
+
+    pubsub:
+        build: .
+        env_file: .env
+        environment:
+            APP_ENV: prod
+        command: bash -c "python -m app.pub_sub"
+        volumes:
+            - .:/app
+        working_dir: /app
+        depends_on:
+            postgres:
+                condition: service_healthy
+            rabbitmq:
+                condition: service_healthy

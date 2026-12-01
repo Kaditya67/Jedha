@@ -1,0 +1,19 @@
+[Unit]
+Description=<app name> Celery Beat Service
+After=network.target
+
+[Service]
+Type=simple
+User=ubuntu
+Group=www-data
+EnvironmentFile=/var/www/server/<app name>/config/celery.conf
+Environment="PATH=/var/www/server/<app name>/venv/bin"
+WorkingDirectory=/var/www/server/<app name>/
+ExecStart=/var/www/server/<app name>/venv/bin/celery --app=app.celery_beat_app beat --loglevel=${CELERYD_LOG_LEVEL:INFO} --logfile=${CELERYD_LOG_FILE:""}
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

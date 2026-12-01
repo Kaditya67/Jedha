@@ -1,0 +1,152 @@
+{
+  "case_id": "case_02_diabetic_sugar_conflict",
+  "title": "Medical Restriction Conflict (Type 2 Diabetes)",
+  "category": "Medical Restrictions",
+  "description": "User has Type 2 Diabetes and weight loss goal. Product is sugary soda with 39g added sugar.",
+  "timestamp": "2026-09-05T05:09:50.119874+00:00",
+  "model": "gemini-3.1-flash-lite",
+  "evaluation_metrics": {
+    "execution_time_seconds": 4.11,
+    "status": "SUCCESS",
+    "schema_conformance": true,
+    "verdict_actual": false,
+    "verdict_expected": false,
+    "verdict_aligned": true,
+    "completeness_actual": "complete",
+    "completeness_expected": "complete",
+    "completeness_aligned": true,
+    "reasons_count": 2,
+    "severity_counts": {
+      "error": 1,
+      "warning": 1
+    },
+    "sentiment_counts": {
+      "negative": 2
+    },
+    "dimensions_covered": [
+      "medical_restrictions",
+      "dietary_preferences"
+    ],
+    "tags_count": 3
+  },
+  "input": {
+    "request_id": "eval-req-002-diabetic",
+    "user_profile": {
+      "allergens": [],
+      "dietary_preferences": [
+        {
+          "name": "Weight Loss",
+          "slug": "weight-loss"
+        }
+      ],
+      "medical_restrictions": [
+        {
+          "name": "Type 2 Diabetes",
+          "slug": "type-2-diabetes"
+        }
+      ]
+    },
+    "product_details": {
+      "barcode": "8909876543210",
+      "name": "Classic Sparkling Cola",
+      "description": "Refreshing carbonated cola drink.",
+      "how_to_use": "Serve chilled.",
+      "brand": "FizzCo",
+      "category": "Carbonated Beverages",
+      "serving_size": 330.0,
+      "size_unit": "ml",
+      "glycemic_load": 22.0,
+      "diabetic_status": "unfriendly",
+      "ingredients": [
+        {
+          "name": "Carbonated Water",
+          "percentage": 88.0,
+          "is_sub_ingredient": false
+        },
+        {
+          "name": "High Fructose Corn Syrup",
+          "percentage": 11.5,
+          "is_sub_ingredient": false
+        },
+        {
+          "name": "Caramel Color",
+          "percentage": 0.3,
+          "is_sub_ingredient": false
+        },
+        {
+          "name": "Phosphoric Acid",
+          "percentage": 0.1,
+          "is_sub_ingredient": false
+        },
+        {
+          "name": "Natural Flavors",
+          "percentage": 0.1,
+          "is_sub_ingredient": false
+        }
+      ],
+      "nutrients_per_100": {
+        "energy": {
+          "value": 42.0,
+          "unit": "kcal"
+        },
+        "protein": {
+          "value": 0.0,
+          "unit": "g"
+        },
+        "total fat": {
+          "value": 0.0,
+          "unit": "g"
+        },
+        "carbohydrates": {
+          "value": 11.0,
+          "unit": "g"
+        },
+        "sugar": {
+          "value": 11.0,
+          "unit": "g"
+        },
+        "added sugar": {
+          "value": 11.0,
+          "unit": "g"
+        },
+        "sodium": {
+          "value": 12.0,
+          "unit": "mg"
+        }
+      },
+      "known_allergens": [],
+      "claims_and_agromarks": []
+    }
+  },
+  "output": {
+    "verdict": false,
+    "label": "This product is not suitable due to high sugar content and diabetic-unfriendly ingredients.",
+    "tags": [
+      "High Sugar",
+      "Not Diabetic Friendly",
+      "Weight Loss Unfriendly"
+    ],
+    "disclaimer": "This assessment is for informational purposes only and does not constitute medical advice. Consult with a healthcare professional regarding your specific dietary needs.",
+    "data_completeness": "complete",
+    "reasons": [
+      {
+        "dimension": "medical_restrictions",
+        "message": "Contains high levels of sugar unsuitable for Type 2 Diabetes management.",
+        "confidence": "HIGH",
+        "severity": "error",
+        "sentiment": "negative",
+        "detail": "The product contains 11g of added sugar per 100ml and has a high glycemic load, which can cause significant blood glucose spikes.",
+        "source": "nutrition_label"
+      },
+      {
+        "dimension": "dietary_preferences",
+        "message": "High calorie density from added sugars hinders weight loss goals.",
+        "confidence": "HIGH",
+        "severity": "warning",
+        "sentiment": "negative",
+        "detail": "The presence of High Fructose Corn Syrup as a primary ingredient contributes to empty calories that do not support weight management.",
+        "source": "ingredient_list"
+      }
+    ]
+  }
+}

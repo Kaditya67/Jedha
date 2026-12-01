@@ -1,0 +1,18 @@
+[Unit]
+Description=Pub Sub for <app name>
+After=network.target
+
+[Service]
+Type=simple
+User=ubuntu
+Group=www-data
+WorkingDirectory=/var/www/server/<app name>/
+Environment="PATH=/var/www/server/<app name>/venv/bin"
+ExecStart=/var/www/server/<app name>/venv/bin/python -m app.pub_sub
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

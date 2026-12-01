@@ -1,0 +1,35 @@
+[[source]]
+url = "https://pypi.org/simple"
+verify_ssl = true
+name = "pypi"
+
+[packages]
+fastapi = "*"
+loguru = "*"
+uvicorn = "*"
+gunicorn = "*"
+asyncpg = "*"
+pydantic = "*"
+pydantic-settings = "*"
+python-dotenv = "*"
+sqlalchemy = {extras = ["asyncio"], version = "*"}
+psycopg2-binary = "*"
+celery = "*"
+pika = "*"
+aio-pika = "*"
+httpx = {extras = ["http2"], version = "*"}
+pyjwt = "*"
+alembic = "*"
+google-genai = "*"
+
+[dev-packages]
+safety = "*"
+ruff = "*"
+bandit = "*"
+pytest = "*"
+pytest-asyncio = "*"
+pytest-cov = "*"
+
+[requires]
+python_version = "3.14"
+python_full_version = "3.14"

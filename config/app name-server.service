@@ -1,0 +1,19 @@
+[Unit]
+Description=<app name> FastAPI Server Service
+After=network.target
+
+[Service]
+Type=simple
+User=ubuntu
+Group=www-data
+EnvironmentFile=/var/www/server/<app name>/config/server.conf
+Environment="PATH=/var/www/server/<app name>/venv/bin"
+WorkingDirectory=/var/www/server/<app name>/
+ExecStart=/var/www/server/<app name>/venv/bin/gunicorn -c config/gunicorn_conf.py app.main:app
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
